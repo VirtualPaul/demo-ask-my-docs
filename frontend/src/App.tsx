@@ -1,3 +1,4 @@
+import "./src/config/env";  // side-effect: loads env vars
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
 import { QAInterface } from './components/QAInterface';

@@ -15,10 +15,14 @@ from pdf_reader import extract_and_chunk_text
 from llm_utils import ask_openai, get_embeddings
 import sys
 import os
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 
 sys.path.append(os.path.dirname(__file__))
-load_dotenv()
+
+# 1) load global/shared first
+load_dotenv(os.path.expanduser("~/.config/secrets/myapps.env"), override=False)
+# 2) then load per-app .env (if present) to override selectively
+load_dotenv(find_dotenv(usecwd=True), override=True)
 
 # Initialize promptquality and observe
 print("Logging in to Galileo...")

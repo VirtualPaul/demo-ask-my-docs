@@ -6,13 +6,16 @@ import pandas as pd
 from promptquality import Scorers
 from promptquality import SupportedModels
 from datetime import datetime
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 from galileo_observe import ObserveWorkflows
 import os
 
-load_dotenv()
+# 1) load global/shared first
+load_dotenv(os.path.expanduser("~/.config/secrets/myapps.env"), override=False)
+# 2) then load per-app .env (if present) to override selectively
+load_dotenv(find_dotenv(usecwd=True), override=True)
 
-GALILEO_PROJECT_NAME = 'washpost_rag_upload'
+GALILEO_PROJECT_NAME = os.getenv('GALILEO_PROJECT')
 OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
 
 pq.login("https://console.dev.rungalileo.io/")
